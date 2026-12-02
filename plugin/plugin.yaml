@@ -1,0 +1,33 @@
+id: psn
+name: {de: PlayStation Network, en: PlayStation Network}
+version: 0.1.0
+protocol: 1
+executable: plugin-psn   # built by `make build` (go build .)
+config_schema: schema.json
+translations: i18n
+ui:
+  pages:   # admin-only; the core serves the script only to users who may see the page
+    - id: psn
+      title: {de: PlayStation Network, en: PlayStation Network}
+      icon: "mdi:sony-playstation"
+      element: psn-page
+      script: ui/psn-page.js
+      min: admin
+    - id: add   # opened inside the "Gerät hinzufügen" dialog, not listed next to the overview
+      title: {de: PlayStation-Network-Konto hinzufügen, en: Add a PlayStation Network account}
+      icon: "mdi:sony-playstation"
+      element: psn-add-page
+      script: ui/psn-page.js
+      min: admin
+  add_device:   # the entry in the central "Gerät hinzufügen" dialog
+    page: add
+    title: {de: PlayStation-Network-Konto hinzufügen, en: Add a PlayStation Network account}
+    description: {de: Online-Status, aktuelles Spiel und Trophäen deines Kontos (und optional deiner Freunde) – inoffizielle Schnittstelle, Anmeldung mit dem NPSSO-Wert, en: Online status, current game and trophies of your account (and optionally your friends) – unofficial interface, sign-in with the NPSSO value}
+    icon: "mdi:sony-playstation"
+  actions:   # all admin-only: they sign accounts in, list, remove them and choose the friends to watch
+    - {id: status, min: admin}
+    - {id: list, min: admin}
+    - {id: add, min: admin}   # the NPSSO value is used for this call only
+    - {id: remove, min: admin}
+    - {id: friends, min: admin}
+    - {id: set_friends, min: admin}
