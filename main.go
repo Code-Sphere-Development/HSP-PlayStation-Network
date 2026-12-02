@@ -270,6 +270,7 @@ func (h *handler) device(id, name string, own bool) pluginsdk.Device {
 		return pluginsdk.Capability{ExternalID: id + "/" + key, Key: key, Name: text(loc, key), Type: typ}
 	}
 	online := c(keyOnline, pluginsdk.TypeBinarySensor)
+	online.DisplayHint = "presence" // present/absent instead of the default text
 	game := c(keyGame, pluginsdk.TypeSensor)
 	game.Attributes = map[string]any{"value_labels": map[string]string{"": text(loc, "no_game")}}
 	last := c(keyLastOnline, pluginsdk.TypeSensor)

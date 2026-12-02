@@ -59,7 +59,7 @@ func TestAddReportsDeviceWithCapabilities(t *testing.T) {
 		t.Fatalf("device = %+v", d)
 	}
 	want := map[string]struct{ typ, hint string }{
-		keyOnline: {"binary_sensor", ""}, keyGame: {"sensor", ""}, keyPlatform: {"sensor", ""}, keyLastOnline: {"sensor", "timestamp"},
+		keyOnline: {"binary_sensor", "presence"}, keyGame: {"sensor", ""}, keyPlatform: {"sensor", ""}, keyLastOnline: {"sensor", "timestamp"},
 		keyLevel: {"sensor", ""}, keyProgress: {"sensor", ""}, keyBronze: {"sensor", ""}, keySilver: {"sensor", ""},
 		keyGold: {"sensor", ""}, keyPlatinum: {"sensor", ""},
 	}
