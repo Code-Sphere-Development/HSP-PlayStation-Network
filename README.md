@@ -15,7 +15,7 @@ Plattform, zuletzt online** und beim eigenen Konto **Trophäen-Level, Fortschrit
 
 | In HomeSphere | Art | Wo |
 |---|---|---|
-| **Online** | Binärsensor | Konto und Freunde |
+| **Online** | Binärsensor (Anzeige „anwesend/abwesend“) | Konto und Freunde |
 | **Aktuelles Spiel** | Sensor (Text; leer = kein Spiel) | Konto und Freunde |
 | **Plattform** | Sensor (`PS5`, `PS4`, …) | Konto und Freunde |
 | **Zuletzt online** | Sensor, Zeitpunkt | Konto und Freunde |
@@ -28,7 +28,7 @@ Es gibt keine Steuerung, nur Sensoren.
 ## Einrichtung über „Gerät hinzufügen“
 
 1. Im Browser bei PlayStation anmelden (account.sony.com).
-2. <https://ca.account.sony.com/api/v1/ssocookie> öffnen und den Wert hinter `npsso` (64 Zeichen) kopieren.
+2. <https://ca.account.sony.com/api/v1/ssocookie> öffnen und den Wert hinter `npsso` (64 Zeichen) kopieren. Im Dialog öffnet die Schaltfläche „Seite öffnen“ die Adresse nach Rückfrage in einem neuen Tab (Sandbox-Rahmen); die Adresse steht zusätzlich als Text zum Kopieren da.
 3. In HomeSphere „Gerät hinzufügen“ → „PlayStation-Network-Konto hinzufügen“, Wert einfügen, „Anmelden“.
 4. Freunde: Verwaltung → Plugins → PlayStation Network → „Freunde auswählen“. Die Freundesliste wird aus dem Konto geladen (nichts abtippen), höchstens 30 sind wählbar.
 

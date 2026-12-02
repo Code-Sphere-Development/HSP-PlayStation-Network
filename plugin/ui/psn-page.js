@@ -94,7 +94,8 @@ const style = `
   label.field { display: grid; gap: .35rem; margin-block: .6rem; max-width: 28rem; }
   label.check { display: flex; gap: .5rem; align-items: center; padding: .2rem 0; }
   ul.friends { list-style: none; margin: .5rem 0; padding: 0; max-height: 18rem; overflow-y: auto; }
-  a { color: var(--color-accent, #0c625c); word-break: break-all; }
+  .link { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .url { word-break: break-all; user-select: all; }
   /* Same look as the app's controls: the theme tokens reach into the shadow DOM. */
   input, select {
     font: inherit; padding: var(--space-2, .5rem) var(--space-3, .75rem); min-height: var(--control-height, 2.5rem); box-sizing: border-box;
@@ -330,7 +331,10 @@ class PsnAddPage extends HTMLElement {
     if (this.shown) kids.push(el('span', { className: 'error', role: 'alert', textContent: this.shown }));
     const submit = button(tr(this.busy ? 'psn.add.busy' : 'psn.add.submit'), () => this.submit(), 'primary');
     submit.disabled = this.busy;
-    const link = el('a', { href: NPSSO_URL, target: '_blank', rel: 'noopener noreferrer', textContent: NPSSO_URL });
+    const canOpen = typeof (window.smarthome && window.smarthome.openExternal) === 'function';
+    const openBtn = canOpen ? button(tr('psn.add.open'), () => this.openLink()) : null;
+    const url = el('code', { className: 'url', textContent: NPSSO_URL });
+    const link = el('span', { className: 'link' }, ...(openBtn ? [openBtn] : []), url);
     this.shadowRoot.replaceChildren(el('style', { textContent: style }), ...messageNodes(this.message),
       el('p', { className: 'meta', textContent: tr('psn.add.intro') }),
       el('p', { className: 'meta', textContent: tr('psn.ui.unofficial') }),
@@ -339,6 +343,19 @@ class PsnAddPage extends HTMLElement {
       el('p', { textContent: tr('psn.add.step3') }),
       el('label', { className: 'field', htmlFor: 'f-npsso' }, ...kids),
       el('div', { className: 'row' }, submit));
+  }
+
+  /** Opens the NPSSO page (the platform asks for confirmation); the URL stays visible to copy. */
+  async openLink() {
+    try {
+      await window.smarthome.openExternal(NPSSO_URL);
+      this.message = null;
+    } catch (e) {
+      const m = e && e.message ? String(e.message) : '';
+      const key = m === 'gesture_required' || m === 'rate_limited' ? `psn.err.${m}` : 'psn.err.open_failed';
+      this.message = { kind: 'error', text: tr(key) };
+    }
+    this.render();
   }
 
   async submit() {

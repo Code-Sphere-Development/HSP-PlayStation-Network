@@ -1,6 +1,6 @@
 id: psn
 name: {de: PlayStation Network, en: PlayStation Network}
-version: 0.1.0
+version: 0.2.0
 protocol: 1
 executable: plugin-psn   # built by `make build` (go build .)
 config_schema: schema.json

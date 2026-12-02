@@ -43,7 +43,7 @@ func TestManifest(t *testing.T) {
 			got[strings.TrimSpace(k)] = strings.TrimSpace(v)
 		}
 	}
-	want := map[string]string{"id": "psn", "name": "{de: PlayStation Network, en: PlayStation Network}", "version": "0.1.0", "protocol": "1",
+	want := map[string]string{"id": "psn", "name": "{de: PlayStation Network, en: PlayStation Network}", "version": "0.2.0", "protocol": "1",
 		"executable": "plugin-psn", "config_schema": "schema.json", "translations": "i18n"}
 	for k, v := range want {
 		if got[k] != v {
@@ -159,6 +159,13 @@ func TestPageTextsExist(t *testing.T) {
 			}
 		}
 	}
+	for _, k := range []string{"err.gesture_required", "err.rate_limited", "err.open_failed", "add.open"} {
+		for lang, tx := range readTexts(t) {
+			if tx["psn."+k] == "" {
+				t.Errorf("%s: psn.%s missing", lang, k)
+			}
+		}
+	}
 	for _, k := range []string{"status.ok", "status.unknown", "status.error", "status.login_required"} {
 		for lang, tx := range readTexts(t) {
 			if tx["psn.ui."+k] == "" {
@@ -189,6 +196,9 @@ func TestPageWorksInSandbox(t *testing.T) {
 	}
 	if !strings.Contains(js, "type: 'button'") || !strings.Contains(js, "ev.key === 'Enter'") {
 		t.Error("buttons must be type=button and Enter handled by hand")
+	}
+	if !strings.Contains(js, "window.smarthome.openExternal") || strings.Contains(js, "target: '_blank'") || strings.Contains(js, "el('a'") {
+		t.Error("external links must be buttons calling window.smarthome.openExternal, not <a target=_blank>")
 	}
 	for _, call := range regexp.MustCompile(`call\('(\w+)'`).FindAllStringSubmatch(js, -1) {
 		switch call[1] {
