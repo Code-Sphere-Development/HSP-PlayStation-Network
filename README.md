@@ -73,3 +73,7 @@ Verwaltung → Erweiterungen → Plugins → **Von GitHub installieren** (Reposi
 ## Entwicklung
 
 `go vet ./...`, `CGO_ENABLED=0 go test ./...`, `node --check plugin/ui/psn-page.js`. Das SDK kommt über `go.work` (`replace`) aus dem HomeSphere-Repo.
+
+## Logo
+
+Das Logo (`plugin/ui/logo.svg`) stammt von [Simple Icons](https://simpleicons.org) (CC0). Die Marke gehört ihrem jeweiligen Inhaber; die Nutzung des Logos bedeutet keine Verbindung zum Inhaber.

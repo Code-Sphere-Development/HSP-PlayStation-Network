@@ -1,5 +1,6 @@
 id: psn
 name: {de: PlayStation Network, en: PlayStation Network}
+logo: ui/logo.svg   # Simple Icons (CC0), Marke des jeweiligen Inhabers
 version: 0.2.0
 protocol: 1
 executable: plugin-psn   # built by `make build` (go build .)
