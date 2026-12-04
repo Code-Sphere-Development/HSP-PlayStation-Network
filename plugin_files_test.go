@@ -43,7 +43,7 @@ func TestManifest(t *testing.T) {
 			got[strings.TrimSpace(k)] = strings.TrimSpace(v)
 		}
 	}
-	want := map[string]string{"id": "psn", "name": "{de: PlayStation Network, en: PlayStation Network}", "version": "0.2.0", "protocol": "1",
+	want := map[string]string{"id": "psn", "name": "{de: PlayStation Network, en: PlayStation Network}", "version": "0.2.1", "protocol": "1",
 		"executable": "plugin-psn", "config_schema": "schema.json", "translations": "i18n"}
 	for k, v := range want {
 		if got[k] != v {
